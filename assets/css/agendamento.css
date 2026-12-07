@@ -1,0 +1,138 @@
+/* =====================================================================
+   Agendamento: assistente em 4 passos (modo operar, mesmo mundo visual)
+   ===================================================================== */
+
+.book-hero { padding-top: calc(var(--header-h) + 44px); padding-bottom: 26px; }
+.book-hero h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); }
+.book-hero p { margin-top: 14px; max-width: 46ch; font-size: 1.15rem; color: var(--bone-2); }
+
+.wizard.wrap { max-width: calc(920px + var(--pad) * 2); padding-bottom: 96px; }
+
+/* ---------- Etapas ---------- */
+.wizard-steps { position: relative; display: flex; justify-content: space-between; margin: 14px 0 34px; }
+.wizard-steps::before { content: ''; position: absolute; top: 19px; left: 8%; right: 8%; height: 2px; background: var(--line); }
+.progress-line { position: absolute; top: 19px; left: 8%; width: 84%; height: 2px; background: var(--gold); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform 0.5s var(--ease); }
+
+.wstep { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.wstep .circle {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ground); border: 2px solid var(--edge); color: var(--bone-2);
+  font: 700 1.1rem/1 var(--cond);
+  transition: background var(--t) var(--ease), border-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+.wstep .wlabel { font: 700 0.84rem/1.1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; color: var(--bone-3); }
+.wstep.is-active .circle { background: var(--gold); border-color: var(--gold-hi); color: var(--ink); }
+.wstep.is-active .wlabel { color: var(--bone); }
+.wstep.is-done .circle { background: var(--panel); border-color: var(--gold); color: transparent; }
+.wstep.is-done .circle::after {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e6c48a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+
+/* ---------- Painéis ---------- */
+.wizard-panel { display: none; }
+.wizard-panel.is-active { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .wizard-panel.is-active { animation: panel-in 0.45s var(--ease); }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(14px); } }
+}
+
+.wizard-card { padding: clamp(22px, 4vw, 44px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.wizard-card h2 { margin-bottom: 24px; font-size: clamp(1.7rem, 4vw, 2.4rem); }
+
+/* ---------- Escolhas (serviço e profissional) ---------- */
+.pick-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.pick-grid:has(> :only-child) { grid-template-columns: 1fr; }
+.pick-card {
+  position: relative; display: flex; align-items: center; gap: 16px;
+  width: 100%; min-height: 78px; padding: 14px 18px; text-align: left;
+  background: var(--ground-2); border: 1.5px solid var(--line); border-radius: var(--r);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.pick-card:hover { border-color: var(--gold); background: #201e1b; }
+.pick-card:active { transform: scale(0.99); }
+.pick-card.is-selected { background: var(--gold); border-color: var(--gold-hi); color: var(--ink); }
+
+.pc-icon {
+  width: 48px; height: 48px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--ink); font: 400 1.2rem/1 var(--display);
+}
+.pick-card.is-selected .pc-icon { background: var(--ink); color: var(--gold-hi); }
+.pc-body { flex: 1; min-width: 0; }
+.pc-body b { display: block; font: 700 1.35rem/1.1 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; }
+.pc-body small { display: block; margin-top: 4px; font-size: 0.95rem; line-height: 1.3; color: var(--bone-3); }
+.pick-card.is-selected .pc-body small { color: var(--ink-2); }
+.pick-price { font: 700 1.7rem/1 var(--cond); font-variant-numeric: tabular-nums lining-nums; color: var(--gold-hi); }
+.pick-card.is-selected .pick-price { color: var(--ink); }
+.pc-check {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--edge); color: transparent;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.pc-check .ic { width: 15px; height: 15px; stroke-width: 3; }
+.pick-card.is-selected .pc-check { background: var(--ink); border-color: var(--ink); color: var(--gold-hi); }
+
+/* ---------- Data e horários ---------- */
+.slots-wrap { margin-top: 26px; }
+.slots-title { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-weight: 600; color: var(--bone-2); }
+.slots-title .ic { color: var(--gold-hi); }
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.slot-btn {
+  min-height: 52px; border: 1.5px solid var(--edge); border-radius: var(--r); background: var(--ground-2);
+  font: 700 1.2rem/1 var(--cond); letter-spacing: 0.06em; font-variant-numeric: tabular-nums lining-nums;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.slot-btn:hover:not(:disabled) { border-color: var(--gold-hi); color: var(--gold-hi); }
+.slot-btn:active:not(:disabled) { transform: scale(0.97); }
+.slot-btn.is-selected, .slot-btn.is-selected:hover:not(:disabled) { background: var(--gold); border-color: var(--gold-hi); color: var(--ink); }
+.slot-btn:disabled { border-color: var(--line); color: var(--bone-3); text-decoration: line-through; cursor: not-allowed; }
+.slots-empty { grid-column: 1 / -1; padding: 22px; text-align: center; border: 1.5px dashed var(--edge); border-radius: var(--r); color: var(--bone-2); }
+.slots-grid .spinner { border-color: rgba(244, 239, 230, 0.25); border-top-color: var(--gold-hi); width: 28px; height: 28px; }
+
+.wizard-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; }
+
+/* ---------- Comanda: resumo em papel ---------- */
+.ticket {
+  display: grid; gap: 10px; margin-bottom: 28px; padding: 24px 30px;
+  background: var(--bone); color: var(--ink); border-radius: var(--r);
+  -webkit-mask: radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 10px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 10px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+.ticket .summary-row { display: flex; justify-content: space-between; gap: 16px; font-size: 1.06rem; }
+.ticket .summary-row span:first-child { color: var(--ink-2); }
+.ticket .summary-row span:last-child { font-weight: 600; text-align: right; }
+.ticket .summary-row.total { margin-top: 6px; padding-top: 14px; border-top: 2px dashed rgba(23, 20, 16, 0.4); align-items: baseline; }
+.ticket .summary-row.total span:last-child { font: 700 2.1rem/1 var(--cond); letter-spacing: 0.02em; font-variant-numeric: tabular-nums lining-nums; }
+
+/* ---------- Sucesso ---------- */
+.success-panel { text-align: center; }
+.success-panel h2 { margin-bottom: 12px; }
+.success-panel > p { max-width: 40ch; margin: 0 auto; color: var(--bone-2); }
+.success-check { width: 92px; height: 92px; margin: 0 auto 22px; fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.success-check circle { stroke: var(--gold); }
+.success-check path { stroke: var(--gold-hi); }
+.success-panel .ticket { max-width: 440px; margin: 28px auto; text-align: left; }
+.success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes draw-circle { from { stroke-dashoffset: 183; } }
+  @keyframes draw-check { from { stroke-dashoffset: 44; } }
+  .wizard-panel.is-active .success-check circle { stroke-dasharray: 183; animation: draw-circle 0.8s var(--ease) backwards; }
+  .wizard-panel.is-active .success-check path { stroke-dasharray: 44; animation: draw-check 0.5s var(--ease) 0.4s backwards; }
+}
+
+@media (min-width: 720px) {
+  .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick-grid:has(> :only-child) { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .wstep:not(.is-active) .wlabel { display: none; }
+  .wizard-nav { flex-direction: column-reverse; }
+  .wizard-nav > span:empty { display: none; }
+  .wizard-nav .btn { width: 100%; }
+  .success-actions .btn { width: 100%; }
+  .ticket { padding: 20px 22px; }
+}

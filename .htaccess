@@ -1,0 +1,5 @@
+# Arquivos de desenvolvimento não devem ser servidos pelo navegador.
+<FilesMatch "^(composer\.(json|lock)|\.gitignore|PRODUCT\.md|DESIGN\.md|README\.md)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

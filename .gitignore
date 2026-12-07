@@ -1,0 +1,15 @@
+# Chaves VAPID reais (copie de config/push.example.php)
+config/push.php
+
+# Dependências do Composer (rode composer install)
+vendor/
+
+# Arquivos de design/ferramentas locais
+.impeccable/
+.claude/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

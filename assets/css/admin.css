@@ -1,0 +1,153 @@
+/* =====================================================================
+   Painel administrativo: modo operar. Mesmo mundo visual, mais quieto.
+   ===================================================================== */
+
+.admin-body { display: flex; min-height: 100vh; background: var(--ground); }
+.admin-body::before { opacity: 0.03; }
+
+/* Compatibilidade com a marcação antiga dos botões */
+.btn-outline { --btn-bg: transparent; --btn-fg: var(--bone); border: 1.5px solid rgba(244, 239, 230, 0.5); box-shadow: none; }
+.btn-outline:hover { --btn-bg: rgba(244, 239, 230, 0.08); border-color: var(--gold-hi); color: var(--gold-hi); }
+.btn-sm { min-height: 44px; }
+.text-gold { color: var(--gold-hi); }
+
+/* Marca */
+.logo { display: inline-flex; align-items: center; gap: 12px; font: 400 1.1rem/1.1 var(--display); letter-spacing: 0.05em; text-transform: uppercase; }
+.logo-mark { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: 0 0 0 1.5px var(--gold); }
+.logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Login ---------- */
+.login-screen { min-height: 100vh; width: 100%; display: grid; place-items: center; padding: 20px; background: var(--ground); }
+.login-card {
+  width: 100%; max-width: 420px; padding: 44px 38px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.75);
+}
+.login-card .logo { justify-content: center; margin-bottom: 10px; }
+.login-card .sub { text-align: center; margin-bottom: 30px; color: var(--bone-2); }
+.login-error {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 12px 16px;
+  border: 1px solid var(--danger); border-radius: var(--r); background: rgba(239, 122, 110, 0.1); color: #ffb3aa;
+  font-size: 0.98rem;
+}
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+  position: sticky; top: 0; z-index: 1; width: 252px; flex: none; height: 100vh;
+  display: flex; flex-direction: column; padding: 26px 16px;
+  background: #0e0d0c; border-right: 1px solid var(--line);
+}
+.sidebar .logo { padding: 0 8px; margin-bottom: 36px; }
+.sidebar-nav { display: grid; gap: 2px; flex: 1; align-content: start; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 14px;
+  border-radius: var(--r); color: var(--bone-2); font-weight: 600; font-size: 1rem;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.sidebar-nav a i { width: 18px; text-align: center; }
+.sidebar-nav a:hover { background: var(--ground-2); color: var(--bone); }
+.sidebar-nav a.is-active { background: var(--panel); color: var(--gold-hi); }
+.sidebar-foot { padding-top: 16px; border-top: 1px solid var(--line); color: var(--bone-3); font-size: 0.95rem; }
+.sidebar-foot a { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 40px; color: var(--danger); font-weight: 600; }
+
+/* ---------- Conteúdo ---------- */
+.admin-main { flex: 1; min-width: 0; padding: 32px clamp(18px, 3vw, 40px) 64px; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
+.admin-topbar h1 { font: 700 clamp(1.8rem, 3vw, 2.4rem)/1 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; }
+.admin-topbar p { margin-top: 6px; color: var(--bone-2); }
+.mobile-toggle { display: none; width: 44px; height: 44px; margin: 0 0 10px -8px; align-items: center; justify-content: center; font-size: 1.3rem; }
+
+/* Indicadores do dia: uma faixa só, sem cartões de ícone */
+.kpi-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  margin-bottom: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden;
+}
+.kpi-card { display: block; padding: 20px 24px; border-right: 1px solid var(--line); }
+.kpi-card:last-child { border-right: 0; }
+.kpi-icon { display: none; }
+.kpi-card b { display: block; font: 700 2.3rem/1 var(--cond); letter-spacing: 0.02em; font-variant-numeric: tabular-nums lining-nums; }
+.kpi-card span { display: block; margin-top: 6px; color: var(--bone-2); font-size: 0.95rem; }
+
+.panel { margin-bottom: 26px; padding: clamp(18px, 2.4vw, 28px); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.panel-head h2 { font: 700 1.5rem/1 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; }
+
+.filters-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+.filters-row select, .filters-row input { width: auto; min-width: 170px; }
+
+/* ---------- Tabelas ---------- */
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.data-table th {
+  padding: 12px 14px; text-align: left; white-space: nowrap;
+  font: 700 0.84rem/1 var(--cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bone-3);
+  border-bottom: 1px solid var(--edge);
+}
+.data-table td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.data-table tr:last-child td { border-bottom: 0; }
+.data-table tbody tr:hover td { background: var(--ground-2); }
+.data-table small { color: var(--bone-3); }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+  font: 700 0.9rem/1.2 var(--cond); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge-pendente, .badge-pagamento-pendente { background: rgba(232, 176, 75, 0.14); color: var(--warn); }
+.badge-confirmado { background: rgba(120, 169, 238, 0.14); color: var(--info); }
+.badge-concluido, .badge-pagamento-pago { background: rgba(103, 197, 142, 0.14); color: var(--ok); }
+.badge-cancelado, .badge-pagamento-estornado { background: rgba(239, 122, 110, 0.14); color: var(--danger); }
+
+.row-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--edge); border-radius: var(--r); color: var(--bone-2); font-size: 0.95rem;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.icon-btn:hover { border-color: var(--gold-hi); color: var(--gold-hi); }
+.icon-btn.success:hover { border-color: var(--ok); color: var(--ok); }
+.icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+.empty-state { padding: 56px 20px; text-align: center; color: var(--bone-2); }
+.empty-state i { display: block; margin-bottom: 14px; font-size: 2.2rem; color: var(--bone-3); }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(8, 7, 6, 0.78); opacity: 0; pointer-events: none;
+  transition: opacity var(--t) var(--ease);
+}
+.modal-overlay.is-open { opacity: 1; pointer-events: auto; }
+.modal-box {
+  width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; padding: 30px;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-lg);
+  transform: translateY(16px); transition: transform var(--t) var(--ease);
+}
+.modal-overlay.is-open .modal-box { transform: none; }
+.modal-box h3 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; font: 700 1.5rem/1 var(--cond); letter-spacing: 0.05em; text-transform: uppercase; }
+.modal-box h3 button { width: 40px; height: 40px; margin-right: -8px; color: var(--bone-2); font-size: 1.1rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+
+.checkbox-row { display: flex; align-items: center; gap: 10px; }
+.checkbox-row input { width: 1.15rem; }
+.checkbox-row label { margin: 0; text-transform: none; letter-spacing: 0; font: 400 1rem var(--text); color: var(--bone); }
+
+.schedule-table td { padding: 8px 6px; }
+.schedule-table input[type='time'] { min-height: 44px; padding: 0.5rem 0.6rem; }
+
+@media (max-width: 980px) {
+  .sidebar { position: fixed; left: -270px; z-index: 1500; transition: left var(--t) var(--ease); box-shadow: 0 0 60px rgba(0, 0, 0, 0.7); }
+  .sidebar.is-open { left: 0; }
+  .mobile-toggle { display: inline-flex; }
+  .admin-main { padding-top: 22px; }
+}
+@media (max-width: 560px) {
+  .kpi-card { border-right: 0; border-bottom: 1px solid var(--line); }
+  .kpi-card:last-child { border-bottom: 0; }
+  .filters-row select, .filters-row input { width: 100%; }
+}
+
+/* Ícones do aviso no painel (Font Awesome) */
+.toast i { color: var(--gold-hi); }
+.toast-success i { color: var(--ok); }
+.toast-error i { color: var(--danger); }

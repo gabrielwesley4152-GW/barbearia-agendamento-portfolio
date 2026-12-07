@@ -1,0 +1,13 @@
+{
+    "name": "exemplo/barbearia",
+    "authors": [
+        {
+            "name": "Gabriel Wesley",
+            "email": "gabrielwesley4152-GW@users.noreply.github.com"
+        }
+    ],
+    "require": {
+        "minishlink/web-push": "^11.0",
+        "guzzlehttp/guzzle": "^8.2"
+    }
+}
