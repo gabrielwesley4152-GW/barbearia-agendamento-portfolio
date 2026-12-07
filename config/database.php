@@ -30,6 +30,9 @@ function getConnection(): PDO
 
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+            // Mesmo fuso do PHP (America/Sao_Paulo, sem horário de verão desde 2019),
+            // para o CURRENT_TIMESTAMP do banco bater mesmo em servidor configurado em UTC.
+            $pdo->exec("SET time_zone = '-03:00'");
         } catch (PDOException $e) {
             http_response_code(500);
             die('Erro ao conectar ao banco de dados. Verifique config/database.php e se o MySQL está ativo.');

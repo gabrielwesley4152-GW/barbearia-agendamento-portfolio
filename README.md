@@ -4,6 +4,8 @@ Site completo para barbearia ou salão: **página de apresentação**, **agendam
 
 > Este projeto foi desenvolvido para uma barbearia real. Nesta versão pública, o nome, o telefone, o endereço, as redes sociais, o logo e as fotos dos cortes foram trocados por conteúdo genérico. As imagens são marcadores para você substituir pelas suas.
 
+> 🔗 **[Teste a demonstração ao vivo](http://144.22.186.160/barbearia-demo/)**: agende um horário como cliente e depois entre no [painel](http://144.22.186.160/barbearia-demo/admin/login.php) ou no [app do dono](http://144.22.186.160/barbearia-demo/app/) com usuário `demo` e senha `demo1234`. Os dados são fictícios e se apagam a cada 3 horas.
+
 ![Diagrama: do cliente no celular até a notificação no app do dono](docs/diagrama.svg)
 
 ## O problema
