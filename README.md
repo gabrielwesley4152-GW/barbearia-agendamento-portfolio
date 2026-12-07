@@ -56,6 +56,19 @@ php -S localhost:8000
 
 Nome, telefone, WhatsApp, endereço e redes sociais ficam na tabela `configuracoes`. Cores e fontes ficam nas variáveis CSS de `assets/css/base.css`.
 
+## Modo demonstração
+
+Para mostrar o sistema funcionando a quem ainda está decidindo, existe um **modo demonstração**, desligado por padrão:
+
+- cria o banco sozinho na primeira visita e o enche com **dados fictícios** (serviços, dois barbeiros e agenda dos próximos dias);
+- **apaga tudo e recomeça** a cada 3 horas (ou quando passa de 150 agendamentos), para ninguém deixar sujeira;
+- mostra uma **faixa azul** avisando que é demonstração, com botão para o WhatsApp de quem vende;
+- exibe o login de teste (`demo` / `demo1234`) nas telas de entrada do painel e do app.
+
+Liga-se em `config/local.php` (copie de `config/local.example.php`). O passo a passo para publicar está em [docs/DEMO.md](docs/DEMO.md).
+
+> **Nunca ligue o modo demonstração no site de um cliente real**: ele apaga os agendamentos periodicamente.
+
 ## Estrutura
 
 ```

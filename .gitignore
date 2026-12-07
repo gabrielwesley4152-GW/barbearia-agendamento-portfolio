@@ -13,3 +13,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Configuração do servidor (banco, modo demonstração)
+config/local.php

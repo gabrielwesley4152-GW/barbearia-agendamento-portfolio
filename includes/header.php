@@ -47,6 +47,7 @@ $baseUrl = $esquema . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(dir
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<?= demoFaixa() ?>
 <?php require __DIR__ . '/icons.php'; ?>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <div class="pole" id="pole" aria-hidden="true"></div>

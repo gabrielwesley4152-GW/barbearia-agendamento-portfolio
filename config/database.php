@@ -1,11 +1,17 @@
 <?php
 declare(strict_types=1);
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'barbearia_db');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_CHARSET', 'utf8mb4');
+// Configuração do servidor (banco, modo demonstração). Copie config/local.example.php
+// para config/local.php e preencha; esse arquivo não vai para o Git.
+if (is_file(__DIR__ . '/local.php')) {
+    require_once __DIR__ . '/local.php';
+}
+
+defined('DB_HOST') || define('DB_HOST', 'localhost');
+defined('DB_NAME') || define('DB_NAME', 'barbearia_db');
+defined('DB_USER') || define('DB_USER', 'root');
+defined('DB_PASS') || define('DB_PASS', '');
+defined('DB_CHARSET') || define('DB_CHARSET', 'utf8mb4');
 
 /**
  * Retorna uma conexão PDO única (singleton) para todo o request.

@@ -22,6 +22,7 @@ $activeMenu = $activeMenu ?? '';
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body class="admin-body">
+<?= demoFaixa() ?>
 
 <aside class="sidebar" id="sidebar">
   <a href="index.php" class="logo">

@@ -296,3 +296,7 @@ function calcularHorariosDisponiveis(PDO $pdo, int $barbeiroId, string $data, in
 
     return $slots;
 }
+
+// Modo demonstração (desligado por padrão; ver config/local.example.php).
+require_once __DIR__ . '/demo.php';
+demoGarantirDados();

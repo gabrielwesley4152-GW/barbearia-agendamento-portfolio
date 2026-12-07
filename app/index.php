@@ -29,6 +29,7 @@ $nome = getConfig('nome_barbearia', 'Barbearia Exemplo');
 <link rel="stylesheet" href="../assets/css/app.css">
 </head>
 <body class="app">
+<?= demoFaixa() ?>
 <?php require __DIR__ . '/../includes/icons.php'; ?>
 
 <!-- Entrada -->
@@ -37,6 +38,7 @@ $nome = getConfig('nome_barbearia', 'Barbearia Exemplo');
     <img class="login-mark" src="../assets/img/logo.svg" width="112" height="112" alt="">
     <h1><?= e($nome) ?></h1>
     <p>Entre para ver os agendamentos e receber aviso a cada novo horário.</p>
+    <?= demoCaixaLogin() ?>
     <form id="loginForm" novalidate>
       <div class="form-group">
         <label for="lgUsuario">Usuário</label>

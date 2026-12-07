@@ -154,7 +154,9 @@
     const fraction = (n - 1) / (TOTAL_STEPS - 1);
     el.progressLine.style.setProperty('--p', fraction);
 
-    window.scrollTo({ top: document.querySelector('.wizard').offsetTop - 100, behavior: 'smooth' });
+    // Desconta a faixa do modo demonstração, quando existe (--demo-h); fora dele vale 0.
+    const faixa = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--demo-h'), 10) || 0;
+    window.scrollTo({ top: document.querySelector('.wizard').offsetTop - 100 - faixa, behavior: 'smooth' });
   }
 
   function carregarHorarios(data) {

@@ -122,6 +122,7 @@ require __DIR__ . '/includes/header.php';
         <h2>Seus dados</h2>
 
         <div class="ticket" id="summaryCard"></div>
+        <?php if (demoAtivo()): ?><p class="demo-aviso" style="margin:0 0 1rem;color:#93c5fd">Demonstração: use um nome e um telefone fictícios. Tudo é apagado em poucas horas.</p><?php endif; ?>
 
         <div class="form-row">
           <div class="form-group">

@@ -49,6 +49,7 @@ $nomeBarbearia = getConfig('nome_barbearia', 'Barbearia Exemplo');
 <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
 <body>
+<?= demoFaixa() ?>
   <div class="login-screen">
     <div class="login-card">
       <a href="../index.php" class="logo">
@@ -61,6 +62,7 @@ $nomeBarbearia = getConfig('nome_barbearia', 'Barbearia Exemplo');
       <div class="login-error"><i class="fa-solid fa-triangle-exclamation"></i> <?= e($erro) ?></div>
       <?php endif; ?>
 
+      <?= demoCaixaLogin() ?>
       <form method="post" novalidate>
         <input type="hidden" name="csrf_token" value="<?= e($token) ?>">
         <div class="form-group">
